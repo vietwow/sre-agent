@@ -1,0 +1,39 @@
+# Core dependencies
+langchain==1.0.3
+langchain-openai>=1.0.1
+langchain-anthropic>=1.0.0
+langgraph==1.0.2
+langsmith>=0.2.0
+
+# MCP (Model Context Protocol)
+mcp>=1.0.0
+
+# Kubernetes tools
+kubernetes>=30.0.0
+pyyaml>=6.0.1
+
+# Cloud providers
+boto3>=1.35.0  # AWS
+google-cloud-compute>=1.20.0  # GCP
+azure-identity>=1.18.0  # Azure
+azure-mgmt-compute>=33.0.0
+
+# Infrastructure as Code
+python-terraform>=0.10.1
+
+# System and utilities
+python-dotenv>=1.0.0
+pydantic>=2.9.0
+pydantic-settings>=2.5.0
+rich>=13.8.0  # Beautiful terminal output
+typer>=0.12.0  # CLI framework
+
+# Monitoring and observability
+prometheus-client>=0.21.0
+
+# Development dependencies (optional)
+# pytest>=8.3.0
+# pytest-asyncio>=0.24.0
+# black>=24.8.0
+# ruff>=0.6.0
+

@@ -1,0 +1,43 @@
+version: '3.8'
+
+services:
+  sre-agent:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: sre-agent:latest
+    container_name: sre-agent
+    env_file:
+      - .env
+    volumes:
+      # Mount kubeconfig if available
+      - ${HOME}/.kube:/home/sre-agent/.kube:ro
+      # Mount AWS credentials if available
+      - ${HOME}/.aws:/home/sre-agent/.aws:ro
+      # Mount GCP credentials if available
+      - ${HOME}/.config/gcloud:/home/sre-agent/.config/gcloud:ro
+      # Mount working directory for IaC files
+      - ./workspace:/app/workspace
+    networks:
+      - sre-network
+    stdin_open: true
+    tty: true
+
+  # Optional: MCP server (placeholder - implement based on your MCP requirements)
+  # mcp-server:
+  #   image: mcp-server:latest
+  #   container_name: mcp-server
+  #   ports:
+  #     - "8080:8080"
+  #   networks:
+  #     - sre-network
+  #   environment:
+  #     - MCP_PORT=8080
+
+networks:
+  sre-network:
+    driver: bridge
+
+volumes:
+  workspace:
+
